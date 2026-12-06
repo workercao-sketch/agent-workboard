@@ -1,0 +1,52 @@
+{
+  "name": "agent-workboard",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Agent WorkBoard：OpenChamber 侧边栏任务工作台 —— 任务、Session 关联、申请审批与完成报告审核。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/workercao-sketch/agent-workboard.git"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.9.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "agent-workboard",
+        "name": "看板",
+        "icon": "task"
+      },
+      "page": {
+        "entry": "panel/index.html",
+        "title": "看板",
+        "mobile": true
+      },
+      "capabilities": ["prompt", "sessions"],
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "keepRunning": true,
+        "schedule": [
+          { "id": "daily-backup", "cron": "0 10 * * *" }
+        ]
+      },
+      "sessionEvents": {
+        "events": ["turn-finished", "turn-failed", "permission-asked", "question-asked"],
+        "content": true
+      },
+      "opencodePlugin": "plugin",
+      "tools": [
+        {
+          "match": "workboard_*",
+          "name": "WorkBoard",
+          "icon": "task",
+          "title": "{input.task_id}",
+          "output": "text"
+        }
+      ]
+    }
+  }
+}

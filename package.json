@@ -1,0 +1,27 @@
+{
+  "name": "agent-workboard-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent WorkBoard 开发工作区：源码在 src/，可安装的 OpenChamber 扩展在 package/。",
+  "license": "MIT",
+  "author": "workercao-sketch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/workercao-sketch/agent-workboard.git"
+  },
+  "homepage": "https://github.com/workercao-sketch/agent-workboard#readme",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "check": "bun scripts/build.ts --check-only && bun node_modules/@openchamber/sdk/scripts/check-guest.ts package",
+    "pack": "bun scripts/pack.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "bun test src/panel/session-picker.test.ts src/panel/task-paging.test.ts && node scripts/smoke.mjs && node scripts/plugin-test.mjs"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "2.9.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-workboard-plugin",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  }
+}
